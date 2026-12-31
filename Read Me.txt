@@ -1,7 +1,7 @@
 Pocket Park
 
-Four original games for a first controller. Picture Match, Memory Pairs,
-and Pattern Train have no timers. Orchard Rally is a three-lap kart race.
+Seven original games for a first controller. Orchard Rally is a three-lap
+kart race. Each of the other games lets the player take their time.
 
 Play on your PS3
 
@@ -12,6 +12,20 @@ Play on your PS3
 3. On the PS3, open Network > Internet Browser and press START.
 4. Enter the full http:// address shown in the launcher, including the port.
 5. Use the D-pad or left stick to move and the X button to select.
+
+Screen size
+
+The games scale to fit the browser window. On a PC, use the browser's
+full-screen mode (usually F11) to fill the display. On PS3, press Triangle
+and choose View > Maximum Size.
+
+Bubble Pop, Wait for the Glow, and Frog Trail
+
+- Bubble Pop: Aim at the bubble and pop it. The bubble stays until you get it.
+- Wait for the Glow: Select Start, then wait. Select the same spot when the
+  firefly lights up. An early tap keeps the round going.
+- Frog Trail: Guide the frog by choosing the stones in number order.
+  You can try a stone again without losing your hops.
 
 Orchard Rally
 
@@ -40,6 +54,7 @@ Tips
 
 Source files
 
-park.py serves the games and handles the three puzzles. rally.js runs
-Orchard Rally. park.css styles the pages, and art/ holds the PNG illustrations.
+park.py serves the games and handles the link-based puzzles. rally.js runs
+Orchard Rally and glow.js runs Wait for the Glow. park.css styles the pages,
+and art/ holds the PNG illustrations.
 To regenerate the illustrations on Windows, run tools/draw-park.ps1 in PowerShell.

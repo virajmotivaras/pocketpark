@@ -238,3 +238,72 @@ Picture rally 216 122 {
     Oval '#ffbd91' 123 90 8 4
     Spark '#b98132' 134 32 8
 }
+
+Picture bubble 72 72 {
+    Oval '#548eaa' 7 7 58 58
+    Oval '#94d7ef' 9 9 54 54
+    Oval '#bcecf7' 11 10 47 45
+    Oval '#d7f6fb' 15 13 32 30
+    Oval '#fffcf0' 20 18 15 9
+    Oval '#fffcf0' 16 28 5 5
+    Oval '#e1faf9' 44 45 12 9
+}
+
+function Firefly($lit) {
+    if ($lit) {
+        Oval '#b09252' 8 8 56 56
+        Oval '#f4ce69' 13 13 46 46
+        Spark '#fff0a5' 8 22 4
+        Spark '#fff0a5' 61 46 4
+        Spark '#fff0a5' 56 12 5
+    }
+    Oval '#d0d6ed' 16 26 23 16
+    Oval '#d0d6ed' 33 26 23 16
+    Oval '#59536f' 28 24 16 30
+    if ($lit) {
+        Oval '#fff3a4' 29 38 14 15
+    } else {
+        Oval '#a99463' 29 38 14 15
+    }
+    Stroke '#252743' 2 32 24 28 18
+    Stroke '#252743' 2 40 24 44 18
+    Oval '#252743' 27 21 18 14
+    Oval '#fff7ce' 31 25 3 3
+    Oval '#fff7ce' 38 25 3 3
+}
+
+Picture firefly 72 72 { Firefly $false }
+Picture firefly-lit 72 72 { Firefly $true }
+
+Picture bubbles 216 122 {
+    Oval '#a7d8e1' 22 91 172 19
+    Stamp bubble 30 47 48 48
+    Stamp bubble 67 22 78 78
+    Stamp bubble 139 40 45 45
+    Spark '#6294a8' 21 43 5
+    Spark '#6294a8' 190 35 6
+    Spark '#6294a8' 145 22 4
+}
+
+Picture glow 216 122 {
+    RoundRect '#3a3b69' 23 15 170 93 23
+    Oval '#56567c' 46 34 121 62
+    Stamp firefly-lit 69 20 78 78
+    Spark '#ecdda2' 47 49 6
+    Spark '#ecdda2' 165 40 7
+    Spark '#ecdda2' 158 77 5
+}
+
+Picture trail 216 122 {
+    Oval '#a8d7ce' 15 27 186 79
+    Oval '#dff1d6' 25 41 166 53
+    Oval '#877d63' 34 69 49 29
+    Oval '#fff0c8' 35 67 47 26
+    Oval '#877d63' 83 48 50 31
+    Oval '#fff0c8' 84 46 48 27
+    Oval '#877d63' 137 29 46 29
+    Oval '#fff0c8' 138 27 44 26
+    Stamp frog 80 20 56 56
+    Spark '#5c9b89' 24 56 4
+    Spark '#5c9b89' 176 77 5
+}

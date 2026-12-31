@@ -1,4 +1,4 @@
-"""Pocket Park, three small games served as ordinary web pages."""
+"""Pocket Park games, served over a home network."""
 
 import argparse
 from html import escape
@@ -19,9 +19,12 @@ PRIVATE_NETWORKS = tuple(
 
 GAMES = {
     "rally": ("Orchard Rally", "Race three laps.", "yellow"),
+    "bubbles": ("Bubble Pop", "Point at the bubble and pop it.", "aqua"),
+    "glow": ("Wait for the Glow", "Tap when the firefly lights up.", "lilac"),
+    "trail": ("Frog Trail", "Hop along the numbered stones.", "mint"),
     "picture": ("Picture Match", "Find the same picture.", "peach"),
     "memory": ("Memory Pairs", "Flip cards to find pairs.", "blue"),
-    "train": ("Pattern Train", "Pick the next train car.", "mint"),
+    "train": ("Pattern Train", "Pick the next train car.", "yellow"),
 }
 PICTURES = ("Sun", "Leaf", "Star", "Berry", "Moon", "Frog")
 TRAIN_CARS = ("Sun", "Leaf", "Star")
@@ -31,6 +34,12 @@ PATTERNS = (
     ((2, 2, 0, 2, 2), 0),
     ((0, 1, 1, 0, 1), 1),
     ((2, 0, 1, 2, 0), 1),
+)
+FROG_PATHS = (
+    (0, 3, 4, 7, 8),
+    (2, 1, 4, 3, 6),
+    (6, 7, 4, 5, 2),
+    (8, 5, 4, 1, 0),
 )
 
 
@@ -61,10 +70,10 @@ def page(body, game=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<link rel="stylesheet" href="/park.css?v=2">
+<link rel="stylesheet" href="/park.css?v=4">
 </head>
 <body>
-<div class="shell">{top}{body}</div>
+<div class="shell {'game' if game else 'home'}">{top}{body}</div>
 </body>
 </html>"""
 
@@ -253,6 +262,93 @@ def train(query):
     )
 
 
+def play_grid(name, cells, columns):
+    rows = (
+        "<div>" + "".join(cells[index:index + columns]) + "</div>"
+        for index in range(0, len(cells), columns)
+    )
+    return f'<div class="play-grid {name}">' + "".join(rows) + "</div>"
+
+
+def bubbles(query):
+    goal = 5
+    step = number(query, "step", 0, goal - 1, 0)
+    seed = number(query, "seed", 0, 99999, None)
+    if seed is None:
+        seed = random.randrange(100000)
+    targets = random.Random(seed).sample(range(6), goal)
+    picked = number(query, "pick", 0, 5, None)
+    note = "Find and pop the bubble."
+    if picked == targets[step]:
+        step += 1
+        if step == goal:
+            return complete("bubbles", "You popped every bubble!")
+        note = "Pop! Where is the next one?"
+    elif picked is not None:
+        note = "Try the spot with the bubble."
+    cells = []
+    for index in range(6):
+        occupied = index == targets[step]
+        url = href("bubbles", step=step, seed=seed, pick=index)
+        name = "Pop the bubble" if occupied else f"Empty spot {index + 1}"
+        sprite = art("bubble", css="bubble") if occupied else '<span class="ripple"></span>'
+        state = " has-bubble" if occupied else ""
+        cells.append(
+            f'<a class="grid-cell{state}" href="{url}" aria-label="{name}">{sprite}</a>'
+        )
+    return page(
+        header("bubbles", note, step, goal) + play_grid("bubble-pond", cells, 3),
+        "bubbles",
+    )
+
+
+def trail(query):
+    path_id = number(query, "path", 0, len(FROG_PATHS) - 1, None)
+    if path_id is None:
+        path_id = random.randrange(len(FROG_PATHS))
+    path = FROG_PATHS[path_id]
+    goal = len(path)
+    step = number(query, "step", 0, goal - 1, 0)
+    picked = number(query, "pick", 0, 8, None)
+    correct = picked == path[step]
+    if correct:
+        step += 1
+        if step == goal:
+            return complete("trail", "Frog made it across!")
+    note = f"Hop to stone {step + 1}." if step else "Hop to stone 1 to begin."
+    if picked is not None and not correct:
+        note = f"One stone at a time. Try {step + 1}."
+    steps = {cell: order for order, cell in enumerate(path)}
+    cells = []
+    for index in range(9):
+        order = steps.get(index)
+        if order is None:
+            cells.append('<span class="grid-cell water"><span class="ripple"></span></span>')
+        elif order < step:
+            frog = art("frog", "Frog", css="frog") if order == step - 1 else order + 1
+            cells.append(f'<span class="grid-cell hopped">{frog}</span>')
+        else:
+            url = href("trail", path=path_id, step=step, pick=index)
+            cells.append(f'<a class="grid-cell stone" href="{url}">{order + 1}</a>')
+    return page(header("trail", note, step, goal) + play_grid("frog-pond", cells, 3), "trail")
+
+
+def glow(_query):
+    return page(
+        """<h1>Wait for the Glow</h1>
+<p class="prompt" id="glow-prompt" aria-live="polite">Enable JavaScript to play.</p>
+<p class="glow-count" id="glow-count">0 / 5 glows</p>
+<div class="glow-garden">
+  <a id="glow-button" class="glow-button" href="#glow-button" style="display:none">
+    <img id="glow-bug" src="/art/firefly.png" alt="">
+    <strong id="glow-label">Start</strong>
+  </a>
+</div>
+<script src="/glow.js"></script>""",
+        "glow",
+    )
+
+
 def rally(_query):
     return page(
         """<h1 class="race-title">Orchard Rally</h1>
@@ -286,10 +382,21 @@ def rally(_query):
     )
 
 
-PLAY = {"rally": rally, "picture": picture, "memory": memory, "train": train}
+PLAY = {
+    "rally": rally,
+    "bubbles": bubbles,
+    "glow": glow,
+    "trail": trail,
+    "picture": picture,
+    "memory": memory,
+    "train": train,
+}
 STATIC = {
     "/park.css": ("text/css; charset=utf-8", (ROOT / "park.css").read_bytes()),
-    "/rally.js": ("application/javascript; charset=utf-8", (ROOT / "rally.js").read_bytes()),
+    **{
+        f"/{name}": ("application/javascript; charset=utf-8", (ROOT / name).read_bytes())
+        for name in ("rally.js", "glow.js")
+    },
     **{
         f"/art/{file.name}": ("image/png", file.read_bytes())
         for file in (ROOT / "art").glob("*.png")
