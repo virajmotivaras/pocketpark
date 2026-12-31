@@ -1,0 +1,45 @@
+Pocket Park
+
+Four original games for a first controller. Picture Match, Memory Pairs,
+and Pattern Train have no timers. Orchard Rally is a three-lap kart race.
+
+Play on your PS3
+
+1. Connect the PS3 and the computer to the same home network.
+2. On the computer, open Start Pocket Park.cmd from the game folder.
+   If you downloaded a ZIP, extract it first. Keep the launcher window open
+   while you play.
+3. On the PS3, open Network > Internet Browser and press START.
+4. Enter the full http:// address shown in the launcher, including the port.
+5. Use the D-pad or left stick to move and the X button to select.
+
+Orchard Rally
+
+- Select Start race. The kart accelerates automatically.
+- Steer by moving the pointer across the track with the left stick.
+  You can also use the D-pad and X to select Left, Middle, or Right below
+  the track. Use the left and right arrow keys on a computer.
+- Drive through golden bolts for speed boosts. A bump only slows the kart.
+- If an earlier Pocket Park server is still running, close its launcher or
+  press Ctrl+C in that window before starting this version.
+
+The games run in the PS3 browser. From the game menu, press SELECT to open
+My Bookmarks and save the page so it is easier to find next time.
+
+Tips
+
+- The game address may change when the computer reconnects to your network.
+- If the page will not open, check that the PS3 and computer are connected to
+  the same non-guest network and that the server window is still running.
+  If Windows asks about Python network access, allow it on your private network.
+- To check that the server is working, open the launcher address in the
+  computer's own browser.
+- The launcher uses Python 3.10+ and requires no additional Python packages.
+  On macOS or Linux, open a terminal in the extracted folder and run
+  python3 park.py
+
+Source files
+
+park.py serves the games and handles the three puzzles. rally.js runs
+Orchard Rally. park.css styles the pages, and art/ holds the PNG illustrations.
+To regenerate the illustrations on Windows, run tools/draw-park.ps1 in PowerShell.
